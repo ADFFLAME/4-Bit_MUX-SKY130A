@@ -1,0 +1,48 @@
+** mux4_post_tb.spice - pre-layout vs post-layout simulation of the 4:1 MUX (SKY130A, tt)
+** X_PRE  : schematic netlist          (../Layout/mux4_sch.spice)
+** X_POST : extracted netlist with parasitic capacitances from Magic (../Layout/mux4_pex.spice)
+** Both receive identical stimuli; Y_PRE and Y_POST are compared.
+** Run from the Simulation/ folder:  ngspice mux4_post_tb.spice
+** Adjust the .lib path below to your PDK installation if needed.
+
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include ../Layout/mux4_sch.spice
+.include ../Layout/mux4_pex.spice
+
+** Sources (node GND is treated by ngspice as ground)
+VDD  VDD  0 1.8
+VS1 S1 0 pulse(0 1.8 0 50p 50p 39.95n 80n)
+VS0 S0 0 pulse(0 1.8 0 50p 50p 19.95n 40n)
+VI0 I0 0 pulse(0 1.8 0 50p 50p 1.95n 4n)
+VI1 I1 0 pulse(0 1.8 0 50p 50p 3.95n 8n)
+VI2 I2 0 pulse(0 1.8 0 50p 50p 7.95n 16n)
+VI3 I3 0 pulse(0 1.8 0 50p 50p 4.95n 10n)
+
+** Port order of both subcircuits: VDD GND S0 S1 I0 I1 I2 I3 Y
+X_PRE  VDD GND S0 S1 I0 I1 I2 I3 Y_PRE  mux4_sch
+X_POST VDD GND S0 S1 I0 I1 I2 I3 Y_POST mux4_auto
+
+C_PRE  Y_PRE  0 10f
+C_POST Y_POST 0 10f
+
+.tran 5p 80n
+
+** Data -> Y delay at the 50 % point (0.9 V)
+** I0 -> Y with S1S0=00 (60-80 ns; rising edge at 64 ns, falling edge at 66 ns)
+** I3 -> Y with S1S0=11 (0-20 ns;  rising edge at 10 ns, falling edge at 15 ns)
+.meas tran pre_I0_rise  TRIG v(I0) VAL=0.9 RISE=1 TD=63n TARG v(Y_PRE)  VAL=0.9 RISE=1 TD=63n
+.meas tran post_I0_rise TRIG v(I0) VAL=0.9 RISE=1 TD=63n TARG v(Y_POST) VAL=0.9 RISE=1 TD=63n
+.meas tran pre_I0_fall  TRIG v(I0) VAL=0.9 FALL=1 TD=65n TARG v(Y_PRE)  VAL=0.9 FALL=1 TD=65n
+.meas tran post_I0_fall TRIG v(I0) VAL=0.9 FALL=1 TD=65n TARG v(Y_POST) VAL=0.9 FALL=1 TD=65n
+.meas tran pre_I3_rise  TRIG v(I3) VAL=0.9 RISE=1 TD=9n  TARG v(Y_PRE)  VAL=0.9 RISE=1 TD=9n
+.meas tran post_I3_rise TRIG v(I3) VAL=0.9 RISE=1 TD=9n  TARG v(Y_POST) VAL=0.9 RISE=1 TD=9n
+.meas tran pre_I3_fall  TRIG v(I3) VAL=0.9 FALL=1 TD=14n TARG v(Y_PRE)  VAL=0.9 FALL=1 TD=14n
+.meas tran post_I3_fall TRIG v(I3) VAL=0.9 FALL=1 TD=14n TARG v(Y_POST) VAL=0.9 FALL=1 TD=14n
+
+.control
+  run
+  plot v(s1)+10 v(s0)+8 v(i0)+6 v(i3)+4 v(y_pre)+2 v(y_post)
+  plot v(y_pre) v(y_post) xlimit 63.5n 67n
+.endc
+
+.end

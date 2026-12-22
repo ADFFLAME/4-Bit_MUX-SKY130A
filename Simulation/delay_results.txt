@@ -1,0 +1,7 @@
+.meas results of mux4_post_tb.spice (SKY130A tt, 27 C, VDD = 1.8 V, 10 fF load)
+Delay measured at the 50 % point (0.9 V), in seconds.
+
+pre_i0_rise   = 5.38948e-11    post_i0_rise  = 8.67210e-11
+pre_i0_fall   = 5.21663e-11    post_i0_fall  = 9.27417e-11
+pre_i3_rise   = 5.78930e-11    post_i3_rise  = 1.00336e-10
+pre_i3_fall   = 4.94025e-11    post_i3_fall  = 8.42762e-11
