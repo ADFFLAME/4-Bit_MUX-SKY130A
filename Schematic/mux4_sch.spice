@@ -1,0 +1,18 @@
+.subckt mux4_sch VDD GND S0 S1 I0 I1 I2 I3 Y
+XM1 S0B S0 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM2 S0B S0 GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM3 S1B S1 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM4 S1B S1 GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM5 A S0 I0 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM6 I0 S0B A GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM7 A S0 I1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM8 I1 S0B A VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM9 B S0 I2 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM10 I2 S0B B GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM11 B S0 I3 GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM12 I3 S0B B VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM13 Y S1 A VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM14 A S1B Y GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM15 Y S1 B GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM16 B S1B Y VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+.ends

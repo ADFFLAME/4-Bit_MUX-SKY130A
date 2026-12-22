@@ -1,0 +1,29 @@
+* NGSPICE file created from mux4_auto.ext - technology: sky130A
+
+.subckt sky130_fd_pr__pfet_01v8_VJT448 B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_34VMYE B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+.ends
+
+.subckt mux4_auto VDD GND S0 S1 I0 I1 I2 I3 Y
+XXM12 VDD I3 B S0B sky130_fd_pr__pfet_01v8_VJT448
+XXM13 VDD Y A S1 sky130_fd_pr__pfet_01v8_VJT448
+XXM14 GND A Y S1B sky130_fd_pr__nfet_01v8_34VMYE
+XXM15 GND Y B S1 sky130_fd_pr__nfet_01v8_34VMYE
+XXM16 VDD B Y S1B sky130_fd_pr__pfet_01v8_VJT448
+XXM1 VDD S0B VDD S0 sky130_fd_pr__pfet_01v8_VJT448
+XXM2 GND S0B GND S0 sky130_fd_pr__nfet_01v8_34VMYE
+XXM3 VDD S1B VDD S1 sky130_fd_pr__pfet_01v8_VJT448
+XXM4 GND S1B GND S1 sky130_fd_pr__nfet_01v8_34VMYE
+XXM5 VDD A I0 S0 sky130_fd_pr__pfet_01v8_VJT448
+XXM6 GND I0 A S0B sky130_fd_pr__nfet_01v8_34VMYE
+XXM7 GND A I1 S0 sky130_fd_pr__nfet_01v8_34VMYE
+XXM9 VDD B I2 S0 sky130_fd_pr__pfet_01v8_VJT448
+XXM8 VDD I1 A S0B sky130_fd_pr__pfet_01v8_VJT448
+XXM10 GND I2 B S0B sky130_fd_pr__nfet_01v8_34VMYE
+XXM11 GND B I3 S0 sky130_fd_pr__nfet_01v8_34VMYE
+.ends
+
