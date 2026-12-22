@@ -1,0 +1,35 @@
+** MUX 4:1 Transient Simulation Testbench (SKY130A)
+.lib /home/daffa/.ciel/ciel/sky130/versions/90e033ba34bd5ee3091c8ea0d61c04c5f038fd74/sky130A/libs.tech/combined/sky130.lib.spice tt
+
+XM1 S0B S0 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM2 S0B S0 GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM3 S1B S1 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM4 S1B S1 GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM5 A S0 I0 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM6 I0 S0B A GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM7 A S0 I1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM8 I1 S0B A VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM9 B S0 I2 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM10 I2 S0B B GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM11 B S0 I3 GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM12 I3 S0B B VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM13 Y S1 A VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+XM14 A S1B Y GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM15 Y S1 B GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 m=1
+XM16 B S1B Y VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 m=1
+C1 Y GND 10f m=1
+
+VS0 S0 GND pulse(0 1.8 0 50p 50p 19.95n 40n)
+VI0 I0 GND pulse(0 1.8 0 50p 50p 1.95n 4n)
+VI1 I1 GND pulse(0 1.8 0 50p 50p 3.95n 8n)
+VI2 I2 GND pulse(0 1.8 0 50p 50p 7.95n 16n)
+VI3 I3 GND pulse(0 1.8 0 50p 50p 4.95n 10n)
+VS1 S1 GND pulse(0 1.8 0 50p 50p 39.95n 80n)
+VDD1 VDD GND 1.8
+
+.control
+  save all
+  tran 10p 80n
+  plot v(s1)+12 v(s0)+10 v(i3)+8 v(i2)+6 v(i1)+4 v(i0)+2 v(y)
+.endc
+.end
